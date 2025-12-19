@@ -4,6 +4,7 @@ dotenv.config({});
 import cors from "cors";
 import { connectDB } from "./src/config/dbConnection.js";
 import todoRoute from "./src/routes/todoRoute.js";
+import authRoute from "./src/routes/authRoute.js";
 
 const app = express();
 const PORT = process.env.PORT;
@@ -11,6 +12,7 @@ const PORT = process.env.PORT;
 app.use(express.json());
 app.use(cors());
 app.use("/todo", todoRoute);
+app.use("/auth", authRoute);
 
 connectDB();
 app.listen(PORT, () => {

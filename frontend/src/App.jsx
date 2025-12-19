@@ -1,17 +1,15 @@
-
-
-import { NotesProvider } from './Notes/context/NotesStateHandling'
-import AppRoute from './app/AppRoute';
+import Routing from "./AppRoute/Routing";
+import {store} from "./NotesStore/store";
+import {Provider} from "react-redux"
 
 function App() {
   return (
     <>
     
-      <NotesProvider>
-        <AppRoute />
-      </NotesProvider>
-   
-
+      <Provider store = {store}>
+        <Routing />
+      </Provider>
+        
      
     </>
   );
